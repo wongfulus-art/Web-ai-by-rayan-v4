@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>AI Chat</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+
+🤖 AI Assistant by rayan
+
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="professional.html">Professional</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="chat-page">
+
+<h1>Groq AI Chat</h1>
+
+<div id="chatBox" class="chat-box">
+
+<div class="bot">
+
+Halo 👋
+Ada yang bisa saya bantu?
+
+</div>
+
+</div>
+
+<div class="chat-input">
+
+<input
+type="text"
+id="prompt"
+placeholder="Tulis pesan..."
+autocomplete="off"
+>
+
+<button onclick="kirimPesan()">
+
+Kirim
+
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+async function kirimPesan(){
+
+const input=document.getElementById("prompt");
+
+const chat=document.getElementById("chatBox");
+
+const pesan=input.value.trim();
+
+if(!pesan)return;
+
+chat.innerHTML+=`
+
+<div class="user">
+
+${pesan}
+
+</div>
+
+`;
+
+input.value="";
+
+try{
+
+const res=await fetch("/api/chat",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+message:pesan
+
+})
+
+});
+
+const data=await res.json();
+
+chat.innerHTML+=`
+
+<div class="bot">
+
+${data.reply}
+
+</div>
+
+`;
+
+chat.scrollTop=chat.scrollHeight;
+
+}catch(err){
+
+chat.innerHTML+=`
+
+<div class="bot">
+
+Terjadi kesalahan.
+
+</div>
+
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
